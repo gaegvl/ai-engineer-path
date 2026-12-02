@@ -8,3 +8,5 @@ __pycache__/
 .vscode/
 *.log
 .openai*
+level-1/notes/usage.csv
+level-1/.venv/
