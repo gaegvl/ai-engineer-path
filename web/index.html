@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Путь AI-инженера</title>
+  <meta name="description" content="Короткий путь от первого чата с моделью до своего AI-приложения.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c2822'/%3E%3Cpath d='M8 22c4-9 12-9 16-2' fill='none' stroke='%23c4622d' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='22' r='2' fill='%23f3ecdf'/%3E%3Ccircle cx='24' cy='20' r='2' fill='%23c4622d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">К содержанию</a>
+  <div class="shell">
+    <aside class="nav" id="nav" aria-label="Уроки"></aside>
+    <button class="backdrop" id="backdrop" type="button" aria-label="Закрыть меню" hidden></button>
+    <div class="workspace">
+      <header class="top">
+        <button class="menu" id="menu" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <p class="brand">Путь <span>AI-инженера</span></p>
+        <form class="search" id="search-form" role="search">
+          <label class="sr-only" for="search">Поиск по урокам</label>
+          <input id="search" type="search" placeholder="Найти: токен, JSON, галлюцинация…" autocomplete="off">
+        </form>
+      </header>
+      <main id="content" tabindex="-1"></main>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

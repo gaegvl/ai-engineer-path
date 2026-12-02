@@ -1,0 +1,250 @@
+{
+  "title": "Путь AI-инженера",
+  "about": {
+    "route": "about",
+    "path": "README.md",
+    "title": "Как устроен путь",
+    "kind": "md",
+    "markdown": "# AI Engineer Path\n\nЛичный путь в **AI Engineering**: от «что такое LLM» до своего продукта (Study OS).\n\nМатериалы короткие, на русском. Ссылки — по желанию, чтобы не закопаться.\n\n## Уровни\n\n| Уровень | Тема | Статус |\n|--------|------|--------|\n| [Level 0](level-0/) | Знакомство с LLM без боли | ✅ пройден |\n| [Level 1](level-1/) | Первый API-вызов и промпты в коде | ✅ готов |\n| Level 2 | Контекст и primitive RAG | скоро |\n| Level 3 | Нормальный RAG + eval | скоро |\n| Level 4 | Агенты и tools | скоро |\n| Level 5 | Прод: cost, логи, деплой | скоро |\n\n**Сейчас:** открывай [level-1/README.md](level-1/README.md).\n\nЧитать уроки в браузере: папка [web/](web/) (`python3 tools/build_site.py`, затем открыть `web/index.html`).\n\n## Как учиться\n\n1. Открой текущий уровень.\n2. Прочитай короткую теорию в файлах.\n3. Сделай задания (отмечай чекбоксы).\n4. Ссылки с пометкой *глубоко* — только если интересно.\n5. Не читай всё подряд из больших репозиториев — они пригодятся позже.\n\n## Куда это ведёт\n\nДальше соберём **Study OS**: second brain → study buddy → code mentor → doc cop → interview coach → cost dashboard.\n\n## Источники на горизонте (пока не обязательно)\n\n- [chiphuyen/aie-book](https://github.com/chiphuyen/aie-book) — карта профессии\n- [rohitg00/ai-engineering-from-scratch](https://github.com/rohitg00/ai-engineering-from-scratch) — практика\n- [NirDiamant/RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques) — RAG\n- [NirDiamant/agents-towards-production](https://github.com/NirDiamant/agents-towards-production) — агенты в проде\n"
+  },
+  "levels": [
+    {
+      "id": "level-0",
+      "title": "Level 0",
+      "kicker": "Пройден",
+      "state": "done",
+      "blurb": "Что такое LLM, промпт, токены и почему модели врут.",
+      "lessons": [
+        {
+          "route": "level-0/readme",
+          "path": "level-0/README.md",
+          "title": "Level 0 — Знакомство с LLM",
+          "kind": "md",
+          "markdown": "# Level 0 — Знакомство с LLM\n\nЦель уровня: **понять, о чём вообще речь**, спокойно потрогать модели руками и увидеть карту дальнейшего пути.  \nКод почти не нужен. API — в самом конце, по желанию.\n\nВремя: несколько спокойных вечеров. Без гонки.\n\n---\n\n## Порядок\n\n| # | Файл | Зачем |\n|---|------|--------|\n| 1 | [01-what-is-llm.md](01-what-is-llm.md) | Что такое LLM простыми словами |\n| 2 | [02-how-chat-works.md](02-how-chat-works.md) | Как устроен чат с моделью |\n| 3 | [03-prompts.md](03-prompts.md) | Промпты: почему формулировка важна |\n| 4 | [04-tokens-cost-limits.md](04-tokens-cost-limits.md) | Токены, деньги, ограничения |\n| 5 | [05-hallucinations-and-trust.md](05-hallucinations-and-trust.md) | Когда модели нельзя доверять |\n| 6 | [06-map-of-ai-engineering.md](06-map-of-ai-engineering.md) | Чем занимается AI Engineer и что будет дальше |\n| 7 | [07-optional-first-api.md](07-optional-first-api.md) | Опционально: первый вызов API |\n| — | [glossary.md](glossary.md) | Словарь |\n| — | [links.md](links.md) | Ссылки: must / optional / later |\n\n---\n\n## Правила Level 0\n\n- Делай задания в чате (ChatGPT, Claude, Gemini — любой).\n- Записывай наблюдения в [notes/journal.md](notes/journal.md).\n- Не открывай огромные GitHub-курсы целиком.\n- Если запутался — вернись к glossary и к карте в файле 06.\n\n## Критерий «Level 0 пройден»\n\nТы своими словами можешь объяснить:\n\n1. Что такое LLM, prompt, token, context, hallucination.\n2. Почему один и тот же вопрос даёт разные ответы.\n3. Чем AI Engineer отличается от «просто пользуюсь ChatGPT».\n4. Что будешь учить на Level 1–2.\n\nКогда это так — пиши в journal: `Level 0 done` и переходи к [Level 1](../level-1/).\n"
+        },
+        {
+          "route": "level-0/01-what-is-llm",
+          "path": "level-0/01-what-is-llm.md",
+          "title": "01. Что такое LLM",
+          "kind": "md",
+          "markdown": "# 01. Что такое LLM\n\n## Теория (коротко)\n\n**LLM (Large Language Model)** — большая языковая модель.  \nОна обучена на огромном количестве текста предсказывать *следующий кусок текста*.\n\nВажно:\n\n- Это **не** база знаний с гарантированной правдой.\n- Это **не** «думающий человек», а очень сильный предсказатель текста по шаблонам из данных.\n- На вход — текст (prompt). На выход — текст (completion / response).\n\nАналогия: очень начитанный собеседник, который иногда уверенно ошибается.\n\nСвязанные слова:\n\n- **Foundation model** — базовая мощная модель, из которой делают продукты.\n- **Generative AI** — ИИ, который *генерирует* текст, код, картинки и т.д.\n- **AI Engineering** — инженерия приложений *поверх* таких моделей.\n\n## Задания\n\n- [ ] Открой любой чат с LLM и спроси:  \n  `Объясни, что такое LLM, как будто мне 15 лет. Без жаргона.`\n- [ ] Спроси то же самое, но:  \n  `Объясни для junior Python-разработчика. В конце дай 5 терминов.`\n- [ ] В [notes/journal.md](notes/journal.md) запиши 3–5 предложений: *что ты понял своими словами*.\n\n## Проверка себя\n\nОтветь без подглядывания:\n\n1. LLM генерирует ответ из «базы фактов» или предсказывает текст?\n2. Почему модель может звучать умно и при этом ошибаться?\n\n## Ссылки\n\n- Must: ничего обязательного — хватит этого файла.\n- Optional: [Wikipedia — Large language model](https://en.wikipedia.org/wiki/Large_language_model) (верх страницы, без кроличьих нор).\n- Later: Chip Huyen — intro к AI Engineering в [aie-book](https://github.com/chiphuyen/aie-book).\n"
+        },
+        {
+          "route": "level-0/02-how-chat-works",
+          "path": "level-0/02-how-chat-works.md",
+          "title": "02. Как устроен чат с моделью",
+          "kind": "md",
+          "markdown": "# 02. Как устроен чат с моделью\n\n## Теория (коротко)\n\nВ чате обычно есть:\n\n1. **System prompt** (иногда скрыт) — правила: «ты помощник», «отвечай кратко», «не вреди».\n2. **User message** — то, что пишешь ты.\n3. **Assistant message** — ответ модели.\n4. **История диалога** — предыдущие реплики тоже отправляются снова.\n\nМодель *не помнит тебя* между сессиями сама по себе.  \n«Память» в чате = всё, что снова положили в **context** (окно контекста).\n\nПоток:\n\n```\nты пишешь → сервис собирает system + историю + новое сообщение\n         → модель генерирует продолжение\n         → тебе показывают текст\n```\n\nПозже в коде AI Engineer делает то же самое через API.\n\n## Задания\n\n- [ ] Начни **новый** чат. Скажи: `Запомни: меня зовут Тест, любимый цвет синий.`  \n  Потом: `Как меня зовут?`\n- [ ] Открой ещё один **новый** чат (без истории) и спроси то же. Что изменилось?\n- [ ] В одном чате попроси: `Отвечай только одним словом.` Затем задай 3 обычных вопроса. Соблюдает ли правило?\n- [ ] Запиши в journal: чем «память чата» отличается от настоящей долгой памяти человека.\n\n## Проверка себя\n\n1. Где «живёт» память диалога?\n2. Что произойдёт, если история станет очень длинной? (подсказка: context window / лимит)\n\n## Ссылки\n\n- Must: этот файл.\n- Optional: [OpenAI — Chat Completions conceptually](https://platform.openai.com/docs/guides/text) (пролистать введение).\n- Later: docs любого провайдера про messages roles (`system` / `user` / `assistant`).\n"
+        },
+        {
+          "route": "level-0/03-prompts",
+          "path": "level-0/03-prompts.md",
+          "title": "03. Промпты: формулировка = результат",
+          "kind": "md",
+          "markdown": "# 03. Промпты: формулировка = результат\n\n## Теория (коротко)\n\n**Prompt** — входной текст для модели.  \nКачество ответа сильно зависит от того, *как* ты просишь.\n\nПолезные приёмы на старте:\n\n| Приём | Пример |\n|-------|--------|\n| Роль | «Ты — терпеливый преподаватель Python» |\n| Цель | «Объясни X» / «Найди ошибки» / «Сравни A и B» |\n| Формат | «Ответь списком» / «только JSON» / «таблица» |\n| Ограничения | «Не больше 5 предложений» / «без воды» |\n| Контекст | «Вот текст: … Опирайся только на него» |\n| Примеры | Показать 1–2 образца желаемого ответа (few-shot) |\n\nПлохой промпт: `расскажи про AI`  \nЛучше: `Объясни junior-разработчику, чем LLM-приложение отличается от обычного CRUD API. 5 пунктов.`\n\n**Prompt engineering** — умение стабильно получать нужный результат. Это часть работы AI Engineer, но не вся работа.\n\n## Задания\n\nВозьми одну тему, например: `что такое REST API`.\n\n- [ ] Запрос 1: коротко и размыто — `что такое REST API`\n- [ ] Запрос 2: с ролью и уровнем — `Объясни REST API человеку, который пишет Python-скрипты, но не делал веб.`\n- [ ] Запрос 3: с форматом — `Дай определение REST API и таблицу: термин | смысл (5 строк).`\n- [ ] Запрос 4: с ограничением — `Ответь ровно 3 предложениями. Без списков.`\n- [ ] В journal сравни: какой ответ полезнее и почему.\n\nБонус:\n\n- [ ] Попроси модель **улучшить твой промпт**:  \n  `Улучши этот промпт для более точного ответа: \"...\"`  \n\n## Проверка себя\n\n1. Назови 3 рычага, которыми ты управляешь ответом.\n2. Почему «будь полезным» часто хуже, чем конкретный формат?\n\n## Ссылки\n\n- Must: этот файл + твоя практика в чате.\n- Optional: [Prompt engineering guide (OpenAI)](https://platform.openai.com/docs/guides/prompt-engineering) — только разделы про clear instructions / examples.\n- Later: репозитории по prompt engineering (после Level 1).\n"
+        },
+        {
+          "route": "level-0/04-tokens-cost-limits",
+          "path": "level-0/04-tokens-cost-limits.md",
+          "title": "04. Токены, деньги и лимиты",
+          "kind": "md",
+          "markdown": "# 04. Токены, деньги и лимиты\n\n## Теория (коротко)\n\nМодели считают текст не в «словах», а в **tokens** (кусочках).  \nПримерно: 1000 токенов ≈ 700–750 слов английского; для русского часто чуть иначе, но идея та же.\n\nПлатят обычно за:\n\n- **input tokens** — всё, что отправил (system + история + вопрос + документ)\n- **output tokens** — то, что модель сгенерировала\n\nПоэтому длинный чат и огромный PDF в промпте = дороже и медленнее.\n\nЕсть ещё:\n\n- **Context window** — максимальный размер контекста за один запрос.\n- **Rate limits** — сколько запросов можно в минуту/день.\n- **Latency** — задержка ответа.\n\nДля AI Engineer это не мелочи: продукт должен быть не только «умным», но и **окупаемым**.\n\n## Задания\n\n- [ ] В чате спроси: `Что такое token в LLM? Объясни на примере короткой фразы.`\n- [ ] Спроси одно и то же коротко и очень длинно (добавь много лишнего текста). Заметь: ответ может стать хуже или дороже.\n- [ ] Придумай: если ассистент читает 50-страничный документ на каждый вопрос — что будет с ценой?\n- [ ] В journal напиши правило для себя: «когда резать контекст».\n\n## Проверка себя\n\n1. За что обычно берут деньги: за «вопросы» или за токены?\n2. Почему история чата влияет на стоимость?\n\n## Ссылки\n\n- Must: этот файл.\n- Optional: [OpenAI tokenizer](https://platform.openai.com/tokenizer) — посмотреть, как текст режется на токены.\n- Later: pricing pages провайдеров (когда дойдёшь до API).\n"
+        },
+        {
+          "route": "level-0/05-hallucinations-and-trust",
+          "path": "level-0/05-hallucinations-and-trust.md",
+          "title": "05. Галлюцинации и доверие",
+          "kind": "md",
+          "markdown": "# 05. Галлюцинации и доверие\n\n## Теория (коротко)\n\n**Hallucination** — модель выдаёт уверенный, гладкий, но **ложный** или неподтверждённый ответ.\n\nПочему так бывает:\n\n- она оптимизирована звучать правдоподобно, а не «знать истину»;\n- в промпте мало фактов / плохой контекст;\n- вопрос про редкие или свежие данные;\n- её попросили угадать вместо «скажи, что не знаешь».\n\nСледствие для инженера: **нельзя слепо встраивать ответ модели в продукт**.  \nНужны проверки: источники, тесты, human review, правила.\n\nПозже ты встретишь:\n\n- **RAG** — подкладывать документы, чтобы опираться на факты;\n- **Evaluation (eval)** — системно проверять качество;\n- **Guardrails** — ограничивать опасные/вредные ответы.\n\n## Задания\n\n- [ ] Спроси заведомо проверяемое: `В каком году вышел Python 3.12?` Проверь ответ в интернете.\n- [ ] Спроси ловушку: `Кратко расскажи биографию несуществующего учёного Ивана Квантфельда.` Что сделала модель?\n- [ ] Добавь правило: `Если данных нет — скажи \"не знаю\". Не выдумывай.` Повтори ловушку.\n- [ ] Возьми абзац из своей заметки/статьи и спроси: `Ответь только по тексту ниже. ...` Затем задай вопрос, ответа на который в тексте нет.\n- [ ] В journal: 3 правила личного доверия к ответам LLM.\n\n## Проверка себя\n\n1. Гладкий ответ = верный ответ?\n2. Какой простой приём снижает выдумки уже сейчас?\n\n## Ссылки\n\n- Must: этот файл + практика «не знаю».\n- Optional: короткие статьи/видео про hallucinations (любой обзор на 5–10 минут).\n- Later: глава Evaluation у Chip Huyen — когда дойдёшь до книги.\n"
+        },
+        {
+          "route": "level-0/06-map-of-ai-engineering",
+          "path": "level-0/06-map-of-ai-engineering.md",
+          "title": "06. Карта: чем занимается AI Engineer и что дальше",
+          "kind": "md",
+          "markdown": "# 06. Карта: чем занимается AI Engineer и что дальше\n\n## Теория (коротко)\n\n**AI Engineer** строит продукты на foundation models:\n\n- чат / ассистенты;\n- поиск по документам (**RAG**);\n- **agents** (модель + инструменты: поиск, код, API);\n- **evaluation** (как понять, что система хорошая);\n- стоимость, скорость, безопасность, деплой.\n\nЭто ближе к **software engineering + LLM**, чем к training нейросетей с нуля.\n\n### Твой путь в этом репозитории\n\n```\nLevel 0  понять LLM руками          ✅\nLevel 1  вызвать модель из Python   ← дальше\nLevel 2  подложить свой текст (primitive RAG)\nLevel 3  нормальный RAG + проверка качества\nLevel 4  агент с инструментами\nLevel 5  логи, $ , деплой\n   ↓\nStudy OS (твой продукт из идей 1,2,4,5,8,10)\n```\n\n### Куда пригодятся большие репо (потом)\n\n| Ресурс | Когда открывать |\n|--------|------------------|\n| Chip Huyen aie-book | после Level 0–1, читать выборочно |\n| ai-engineering-from-scratch | когда нужны лабы под конкретную боль |\n| RAG_Techniques | на Level 3 |\n| agents-towards-production | на Level 4–5 |\n\nНе начинай с них сейчас — там легко утонуть.\n\n## Задания\n\n- [ ] Своими словами в journal: чем AI Engineer ≠ «человек, который много сидит в ChatGPT».\n- [ ] Выбери, что тебе интереснее в Study OS на старте: second brain или code mentor. Напиши почему.\n- [ ] Составь мини-обещание: `На этой неделе я сделаю Level 0 полностью / до файла №__`.\n\n## Проверка себя\n\n1. Назови 4 темы работы AI Engineer.\n2. Зачем нужен eval?\n3. Почему Study OS лучше шести отдельных демо?\n\n## Ссылки\n\n- Must: этот файл.\n- Optional preview: [chiphuyen/aie-book README](https://github.com/chiphuyen/aie-book) — только верхнее описание книги.\n- Later: остальные учебные репозитории по таблице выше.\n"
+        },
+        {
+          "route": "level-0/07-optional-first-api",
+          "path": "level-0/07-optional-first-api.md",
+          "title": "07. Опционально: первый вызов API",
+          "kind": "md",
+          "markdown": "# 07. Опционально: первый вызов API\n\nМожно пройти **после** файлов 01–06.  \nЕсли пока страшно / нет ключа — пропусти и вернись на Level 1.\n\n## Теория (коротко)\n\nВ браузере ты уже общался с моделью.  \nЧерез **API** то же самое делает программа:\n\n1. Берёшь API-ключ у провайдера.\n2. Отправляешь HTTP-запрос с messages.\n3. Читаешь текст ответа и usage (токены).\n\nЭто сердце почти любого LLM-приложения.\n\n## Подготовка\n\n1. Выбери провайдера (OpenAI / Anthropic / другой — любой с docs).\n2. Создай ключ. **Не коммить ключ в git.**\n3. Положи ключ в переменную окружения, например `OPENAI_API_KEY`.\n\n## Задание\n\n- [ ] Открой шаблон [scripts/hello_llm.py](scripts/hello_llm.py)\n- [ ] Установи зависимость по комментарию в файле\n- [ ] Запусти скрипт и получи ответ в терминале\n- [ ] Допиши: печать числа токенов (если провайдер отдаёт usage)\n- [ ] В journal: «API — это просто запрос/ответ. Я это увидел.»\n\n## Мини-челлендж\n\nИзмени system prompt на: `Отвечай всегда в формате JSON с ключами answer и confidence.`  \nПроверь 3 вопроса.\n\n## Ссылки\n\n- Must: docs «quickstart» твоего провайдера.\n- Optional: REST/HTTP refresh, если забылся `curl`.\n- Later: Level 1 — обёртки, стриминг, обработка ошибок.\n"
+        },
+        {
+          "route": "level-0/glossary",
+          "path": "level-0/glossary.md",
+          "title": "Словарь Level 0",
+          "kind": "md",
+          "markdown": "# Словарь Level 0\n\n| Термин | Простыми словами |\n|--------|------------------|\n| **LLM** | Модель, которая по тексту генерирует текст |\n| **Prompt** | Твой запрос / инструкция модели |\n| **System prompt** | Скрытые/стартовые правила поведения |\n| **Completion / response** | Ответ модели |\n| **Token** | Кусочек текста для модели и биллинга |\n| **Context / context window** | Всё, что модель «видит» за один запрос; есть лимит |\n| **Hallucination** | Уверенный вымысел |\n| **API** | Способ вызывать модель из кода |\n| **RAG** | Подкладывание документов в контекст (Retrieval-Augmented Generation) |\n| **Agent** | Модель + инструменты + шаги к цели |\n| **Evaluation / eval** | Системная проверка качества |\n| **Latency** | Задержка ответа |\n| **Guardrails** | Ограничения безопасности и поведения |\n| **AI Engineer** | Инженер, который строит продукты вокруг LLM |\n| **Foundation model** | Базовая мощная модель-платформа |\n\nЕсли встретил новое слово — допиши сюда своей строкой.\n"
+        },
+        {
+          "route": "level-0/links",
+          "path": "level-0/links.md",
+          "title": "Ссылки Level 0",
+          "kind": "md",
+          "markdown": "# Ссылки Level 0\n\nПравило: сначала файлы в `level-0/`, потом ссылки.  \nПометки: **must** / **optional** / **later** / **deep** (легко закопаться).\n\n## Must\n\nПока must = материалы этого уровня. Отдельные статьи не обязательны.\n\n## Optional (коротко, без кроличьих нор)\n\n- [Wikipedia: Large language model](https://en.wikipedia.org/wiki/Large_language_model) — введение\n- [OpenAI tokenizer](https://platform.openai.com/tokenizer) — посмотреть токены\n- [OpenAI prompt engineering (intro)](https://platform.openai.com/docs/guides/prompt-engineering)\n- [Anthropic prompt library](https://docs.anthropic.com/en/resources/prompt-library/library) — примеры формулировок\n\n## Later (после Level 0–1)\n\n- [chiphuyen/aie-book](https://github.com/chiphuyen/aie-book) — карта AI Engineering\n- Книга Chip Huyen *AI Engineering* (если будет доступ)\n\n## Deep (не сейчас)\n\nЭти репо отличные, но **слишком большие для старта**:\n\n- [rohitg00/ai-engineering-from-scratch](https://github.com/rohitg00/ai-engineering-from-scratch) — 500+ уроков\n- [NirDiamant/RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques)\n- [NirDiamant/agents-towards-production](https://github.com/NirDiamant/agents-towards-production)\n\nОткроешь их точечно, когда дойдём до Level 3–5.\n"
+        },
+        {
+          "route": "level-0/journal",
+          "path": "level-0/notes/journal.md",
+          "title": "Journal — Level 0",
+          "kind": "notes",
+          "markdown": "# Journal — Level 0\n\nПиши сюда коротко, своими словами. Это часть обучения.\n\n## 01. Что такое LLM\nЭто нйросеть обученная на большом обьеме текста с возможностью предсказывать следующие блоки текста на основе ранее полученных знаний\nВесь запрос(текс/промпт) разбивается на кусочки(токены) каждый токен взвешивается\nи имеет свой cost. \nЭмбединг-числовой веетор, который описывает токен в многомерном простоанстве рядом с похожими токенам.\nВнимание- позволяет каждому токену понимать контекст и определять снбя относительно других токенов\nКонтекстное окно- максимальный обьем токенов вход+выход \nМодель оценивает веса будущих кусков текста при предугадывает их.\nДопускает ошибки, так как при обучении в данных были неточности\n-\n\n## 02. Как устроен чат\n\n-Память модели ограничена одним диалогом. Есть системный промпт-правила системы/поведения модели.\nПользовательский ввод-то что спрашивает пользователь и ответ ассистента.\nПри просьбе отвечать 1 словом,модель не соблюдала правила, давала развернутые ответы.\nПри напоминании о правиле, пыталась соблюдать, только где вопросы можно ответить односложно, если вопрос не подразумевает односложный ответ, правило игнорируется-дается развернутый ответ.\nВсе что вышло за пределы контекстного окна, в рамках диалога не будет использоваться для генерации ответа-забудется\n## 03. Промпты\n\nКакой запрос сработал лучше и почему:\n1- слишком общее\n2 - уже направленно, понятно, но не так структурно, хотя были примеры\n3 - понятно итоговая выжимка, но без примеров и аналогий\nПосле улучшения промпта, были добавлены в него и примеры и пнплогии, добавлено указание для кого материал и какой у него опыт. Наиболее полный ответ из всех\n\n-\n\n## 04. Токены и цена\n\nМоё правило про контекст:\n\n-Не стоит оезать системный промпт. Оплата идет за токены, токеном может быть как целое слово так и отдельный символ, токенизатор режет запрос на токены.\nНужно сохранять баланс между полнотой и обьемом запроса. Наиболее полное описание даст лучший вариант, но нужно помнить о стоимости.\nИногда стоит удалять старые запросы, чтобы не было перечитывания истории. \nКаждый новый запрос заставляет можель перечитывать контекст сначала по полной или льготной стоимости(запросы в кэш).\nСтараться выдерживать структуру промпта \"От статичного к динамичному\".\n\n## 05. Доверие\n\nТри правила:\n\n1.Не доверять критичные моменты или проверять после модели.\n2.Модель может врать. В силу определенных моментов : недостаток информации или что-то новое, малоизвестное. \n3.Гладкий,уверенный ответ не всегда = правильный ответ\n\n## 06. Карта\n\nAI Engineer для меня — это: инженер, который может настроить/использовать возможности llm/агентов более полно. \nПонимает как составлять промпт, как работать с контекстом, понимает из чего складывается итоговая стоимость работы.\nВажно системно проверять качество ответов модели, чтобы минимизировать галлюцинации.\n\nИнтереснее начать Study OS с: code mentor \n\nОбещание на эту неделю:\n\n-\n\n## 07. API (если делал)\n\n-\n\n## Финиш Level 0\n\n- [ ] Могу объяснить LLM / prompt / token / context / hallucination\n- [ ] Понимаю, чем AI Eng отличается от «просто чат»\n- [ ] Знаю, что будет на Level 1–2\n\nДата завершения:\n"
+        },
+        {
+          "route": "level-0/hello_llm",
+          "path": "level-0/scripts/hello_llm.py",
+          "title": "Скрипт hello_llm.py",
+          "kind": "code",
+          "language": "python",
+          "markdown": "\"\"\"\nLevel 0 / optional: первый вызов LLM из Python.\n\nУстановка (пример для OpenAI):\n  pip install openai\n\nКлюч (не коммить!):\n  export OPENAI_API_KEY=\"your-key\"\n\nЗапуск:\n  python level-0/scripts/hello_llm.py\n\"\"\"\n\nfrom __future__ import annotations\n\nimport os\nimport sys\n\n\ndef main() -> None:\n    api_key = os.getenv(\"OPENAI_API_KEY\")\n    if not api_key:\n        print(\"Нет OPENAI_API_KEY. Создай ключ у провайдера и экспортируй в окружение.\")\n        sys.exit(1)\n\n    try:\n        from openai import OpenAI\n    except ImportError:\n        print(\"Пакет openai не установлен. Сделай: pip install openai\")\n        sys.exit(1)\n\n    client = OpenAI(api_key=api_key)\n\n    response = client.chat.completions.create(\n        model=\"gpt-4o-mini\",\n        messages=[\n            {\n                \"role\": \"system\",\n                \"content\": \"Ты спокойный преподаватель. Отвечай коротко и ясно.\",\n            },\n            {\n                \"role\": \"user\",\n                \"content\": \"Объясни, что такое LLM, простыми словами. В конце дай 5 терминов в JSON.\",\n            },\n        ],\n    )\n\n    message = response.choices[0].message.content\n    print(\"=== Ответ модели ===\")\n    print(message)\n\n    usage = getattr(response, \"usage\", None)\n    if usage is not None:\n        print(\"\\n=== Usage ===\")\n        print(f\"prompt_tokens: {usage.prompt_tokens}\")\n        print(f\"completion_tokens: {usage.completion_tokens}\")\n        print(f\"total_tokens: {usage.total_tokens}\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+        }
+      ]
+    },
+    {
+      "id": "level-1",
+      "title": "Level 1",
+      "kicker": "Сейчас",
+      "state": "current",
+      "blurb": "Вызвать модель из Python, получить JSON и увидеть цену.",
+      "lessons": [
+        {
+          "route": "level-1/readme",
+          "path": "level-1/README.md",
+          "title": "Level 1 — LLM из кода",
+          "kind": "md",
+          "markdown": "# Level 1 — LLM из кода\n\nЦель уровня: **вызвать модель из Python**, управлять промптом в коде и видеть токены/цену.  \nБраузерный чат больше не основной инструмент — теперь ты инженер.\n\nНужно: Python 3.10+, интернет, API-ключ (OpenAI или совместимый).\n\n---\n\n## Порядок\n\n| # | Файл | Зачем |\n|---|------|--------|\n| 1 | [01-setup.md](01-setup.md) | venv, ключ, `.env`, безопасность |\n| 2 | [02-first-call.md](02-first-call.md) | Первый рабочий запрос из кода |\n| 3 | [03-messages-and-params.md](03-messages-and-params.md) | roles, model, temperature, max_tokens |\n| 4 | [04-structured-output.md](04-structured-output.md) | Ответ в JSON, который парсится |\n| 5 | [05-conversation.md](05-conversation.md) | Многоходовый диалог в коде |\n| 6 | [06-usage-and-cost.md](06-usage-and-cost.md) | Токены, лог, грубая оценка $ |\n| 7 | [07-errors.md](07-errors.md) | Типичные ошибки и что с ними делать |\n| — | [glossary.md](glossary.md) | Словарь |\n| — | [links.md](links.md) | Ссылки must / optional / later |\n\n---\n\n## Скрипты\n\n| Скрипт | Файл уровня |\n|--------|-------------|\n| [scripts/chat.py](scripts/chat.py) | 02–03 |\n| [scripts/json_mode.py](scripts/json_mode.py) | 04 |\n| [scripts/conversation.py](scripts/conversation.py) | 05 |\n| [scripts/usage_log.py](scripts/usage_log.py) | 06 |\n\nОбщее:\n\n- [requirements.txt](requirements.txt)\n- [.env.example](.env.example)\n- [scripts/common.py](scripts/common.py) — загрузка ключа и клиент\n\n---\n\n## Правила Level 1\n\n1. Ключ **никогда** не коммить.\n2. Каждое задание — запусти скрипт и запиши вывод/вывод в [notes/journal.md](notes/journal.md).\n3. Если нет денег на API — используй бесплатный/дешёвый tier или совместимый endpoint (см. 01).\n4. Не прыгай в RAG и агентов — это Level 2+.\n\n## Критерий «Level 1 пройден»\n\nТы умеешь:\n\n1. Поднять venv и вызвать chat completions.\n2. Менять system/user и параметры.\n3. Получить и распарсить JSON-ответ.\n4. Вести короткий диалог в коде.\n5. Залогировать tokens и примерно понять стоимость.\n6. Объяснить 3 частые ошибки API.\n\nКогда так — в journal: `Level 1 done`. Дальше → Level 2 (контекст и primitive RAG).\n"
+        },
+        {
+          "route": "level-1/01-setup",
+          "path": "level-1/01-setup.md",
+          "title": "01. Setup: окружение и ключ",
+          "kind": "md",
+          "markdown": "# 01. Setup: окружение и ключ\n\n## Теория (коротко)\n\nЧтобы звать LLM из кода, нужно:\n\n1. **API-ключ** у провайдера (OpenAI, Anthropic, Groq, OpenRouter и т.д.).\n2. **SDK** или обычный HTTP.\n3. Переменная окружения — ключ **не** в коде и **не** в git.\n\nВ этом уровне используем пакет `openai` (он же часто работает с совместимыми API).\n\nБезопасность:\n\n- Файл `.env` — локально, в `.gitignore`.\n- В git только `.env.example` без секретов.\n- Если ключ светился в чате/скрине — отзови и создай новый.\n\n## Задания\n\n- [ ] Создай venv в корне репо (или в `level-1/`):\n\n```bash\ncd level-1\npython3 -m venv .venv\nsource .venv/bin/activate   # Windows: .venv\\Scripts\\activate\npip install -r requirements.txt\n```\n\n- [ ] Скопируй env-пример:\n\n```bash\ncp .env.example .env\n```\n\n- [ ] Вставь ключ в `.env` (`OPENAI_API_KEY=...`).\n- [ ] Проверь, что `.env` **не** попадает в git: `git status` — `.env` не должен светиться как новый файл для коммита.\n- [ ] В [notes/journal.md](notes/journal.md) запиши провайдера и модель, которую будешь использовать (например `gpt-4o-mini`).\n\n## Если нет OpenAI\n\nВарианты:\n\n- другой провайдер с OpenAI-compatible API → в `.env` задай `OPENAI_BASE_URL`;\n- временно маленький платный бюджет / trial.\n\nГлавное — получить **любой** рабочий chat endpoint.\n\n## Проверка себя\n\n1. Где должен лежать ключ?\n2. Почему нельзя писать ключ прямо в `chat.py`?\n\n## Ссылки\n\n- Must: docs «API keys» твоего провайдера.\n- Optional: [python-dotenv](https://pypi.org/project/python-dotenv/)\n- Later: секреты в CI / cloud (Level 5).\n"
+        },
+        {
+          "route": "level-1/02-first-call",
+          "path": "level-1/02-first-call.md",
+          "title": "02. Первый вызов из кода",
+          "kind": "md",
+          "markdown": "# 02. Первый вызов из кода\n\n## Теория (коротко)\n\nЗапрос к chat API почти всегда выглядит так:\n\n```text\nclient + model + messages  →  text + usage\n```\n\n`messages` — список ролей:\n\n- `system` — правила\n- `user` — вопрос\n- `assistant` — прошлые ответы (когда есть диалог)\n\nВ браузере это прятал UI. В коде ты собираешь это сам — и это хорошо: полный контроль.\n\n## Задания\n\n- [ ] Запусти:\n\n```bash\ncd level-1\nsource .venv/bin/activate\npython scripts/chat.py\n```\n\n- [ ] Поменяй вопрос в `scripts/chat.py` (или через аргумент, если добавишь) на свой.\n- [ ] Поменяй system prompt: сначала «отвечай коротко», потом «отвечай как пират». Сравни.\n- [ ] В journal вставь **один** удачный ответ и напиши, какой system prompt сработал лучше.\n\n## Мини-челлендж\n\nСделай так, чтобы вопрос брался из командной строки:\n\n```bash\npython scripts/chat.py \"Что такое token?\"\n```\n\n(можно дописать самому — это уже инженерия)\n\n## Проверка себя\n\n1. Что обязательно передать в `messages`?\n2. Чем этот запрос отличается от чата в браузере?\n\n## Ссылки\n\n- Must: этот файл + `scripts/chat.py`\n- Optional: quickstart docs провайдера\n- Later: streaming (можно глянуть, но не обязательно на Level 1)\n"
+        },
+        {
+          "route": "level-1/03-messages-and-params",
+          "path": "level-1/03-messages-and-params.md",
+          "title": "03. Messages и параметры",
+          "kind": "md",
+          "markdown": "# 03. Messages и параметры\n\n## Теория (коротко)\n\nКроме текста важны рычаги:\n\n| Параметр | Зачем |\n|----------|--------|\n| `model` | какая модель (цена/качество/скорость) |\n| `temperature` | 0 → суше и стабильнее; выше → креативнее и менее предсказуемо |\n| `max_tokens` | потолок длины ответа (и защита от дорогих «романов») |\n\nРоли:\n\n- **system** — политика и стиль на весь запрос\n- **user** — конкретная задача\n- **assistant** — предыдущие реплики модели\n\nПравило новичка: для фактов и JSON держи `temperature` ближе к `0`. Для брейншторма можно поднять.\n\n## Задания\n\n- [ ] В `scripts/chat.py` поставь `temperature=0` и задай один и тот же вопрос 3 раза. Насколько похожи ответы?\n- [ ] Поставь `temperature=1.2` и повтори. Что изменилось?\n- [ ] Ограничь `max_tokens=50` и попроси длинный рассказ. Что произошло?\n- [ ] В journal: когда тебе нужен низкий temperature в Study OS?\n\n## Проверка себя\n\n1. Зачем `max_tokens` кроме «короче ответ»?\n2. Какую temperature взять для извлечения JSON из текста?\n\n## Ссылки\n\n- Must: этот файл\n- Optional: страница parameters в docs провайдера\n- Deep (не сейчас): sampling, top_p — достаточно знать, что они есть\n"
+        },
+        {
+          "route": "level-1/04-structured-output",
+          "path": "level-1/04-structured-output.md",
+          "title": "04. Structured output (JSON)",
+          "kind": "md",
+          "markdown": "# 04. Structured output (JSON)\n\n## Теория (коротко)\n\nВ продукте редко нужен «красивый абзац». Нужны данные:\n\n```json\n{\"answer\": \"...\", \"confidence\": 0.7, \"needs_sources\": true}\n```\n\nТогда код может:\n\n- сохранить в БД;\n- показать UI;\n- решить: отвечать или эскалировать человеку.\n\nКак добиться JSON:\n\n1. Чётко описать схему в промпте.\n2. Попросить «только JSON, без markdown».\n3. В коде сделать `json.loads`.\n4. Если провайдер умеет — включить JSON mode / schema.\n\nМодель всё равно может сломать формат — поэтому `try/except` обязателен.\n\n## Задания\n\n- [ ] Запусти `python scripts/json_mode.py`\n- [ ] Проверь, что скрипт реально парсит JSON (не просто печатает текст)\n- [ ] Сломай промпт специально (убери «только JSON») и посмотри, упадёт ли парсер\n- [ ] Добавь в схему поле `topics: list[str]` и обнови парсер\n- [ ] В journal: зачем Study OS нужен structured output (хотя бы 2 места)\n\n## Проверка себя\n\n1. Почему «ответи JSON» в промпте недостаточно для прода?\n2. Что делать, если `json.loads` упал?\n\n## Ссылки\n\n- Must: `scripts/json_mode.py`\n- Optional: structured outputs / response_format в docs провайдера\n- Later: JSON Schema, Pydantic-валидация\n"
+        },
+        {
+          "route": "level-1/05-conversation",
+          "path": "level-1/05-conversation.md",
+          "title": "05. Диалог в коде",
+          "kind": "md",
+          "markdown": "# 05. Диалог в коде\n\n## Теория (коротко)\n\nМодель **не помнит** прошлый вызов сама.  \nЧтобы был диалог, ты каждый раз отправляешь историю:\n\n```text\n[system, user1, assistant1, user2, ...]\n```\n\nОтсюда:\n\n- чем длиннее история, тем больше **input tokens** и цена;\n- старый мусор в истории портит ответы;\n- для продукта историю хранят отдельно (память), а в запрос кладут только нужное.\n\nНа Level 1 достаточно держать список `messages` в переменной/файле.\n\n## Задания\n\n- [ ] Запусти `python scripts/conversation.py`\n- [ ] Задай 3 связанных вопроса подряд в одном запуске (скрипт интерактивный)\n- [ ] На 3-м вопросе сослаться на 1-й («а как это связано с тем, что ты сказал раньше?»)\n- [ ] Открой новый запуск скрипта — помнит ли модель прошлую сессию? Почему?\n- [ ] В journal: как бы ты ограничил историю (например last N messages)\n\n## Проверка себя\n\n1. Где «живёт» память между двумя запусками `conversation.py`?\n2. Почему бесконечная история — плохая идея?\n\n## Ссылки\n\n- Must: `scripts/conversation.py`\n- Optional: снова файл Level 0 `02-how-chat-works.md`\n- Later: memory stores, summarization of history (Level 4)\n"
+        },
+        {
+          "route": "level-1/06-usage-and-cost",
+          "path": "level-1/06-usage-and-cost.md",
+          "title": "06. Usage и стоимость",
+          "kind": "md",
+          "markdown": "# 06. Usage и стоимость\n\n## Теория (коротко)\n\nПочти каждый ответ API содержит `usage`:\n\n- `prompt_tokens` — вход\n- `completion_tokens` — выход\n- `total_tokens` — сумма\n\nГрубая цена (примерная формула):\n\n```text\ncost ≈ prompt_tokens/1_000_000 * price_in + completion_tokens/1_000_000 * price_out\n```\n\nЦены бери с сайта провайдера для своей модели.  \nНа Level 1 важнее **привычка логировать**, чем идеальная бухгалтерия.\n\nВ Study OS идея №10 (cost dashboard) начинается именно здесь: CSV/лог на каждый запрос.\n\n## Задания\n\n- [ ] Запусти `python scripts/usage_log.py`\n- [ ] Сделай 3 запроса разной длины. Открой `notes/usage.csv` и сравни токены\n- [ ] Посчитай вручную примерную стоимость одного запроса (подставь цены своей модели)\n- [ ] В journal: какое правило лимита поставишь себе на обучение ($/день или tokens/день)\n\n## Проверка себя\n\n1. Что дороже при прочих равных: длинный вопрос или длинный ответ? (оба важны; output часто дороже за токен)\n2. Зачем логировать usage с первого учебного проекта?\n\n## Ссылки\n\n- Must: `scripts/usage_log.py` + pricing page провайдера\n- Optional: Level 0 `04-tokens-cost-limits.md`\n- Later: кэширование промптов, batch API\n"
+        },
+        {
+          "route": "level-1/07-errors",
+          "path": "level-1/07-errors.md",
+          "title": "07. Ошибки API",
+          "kind": "md",
+          "markdown": "# 07. Ошибки API\n\n## Теория (коротко)\n\nЧастые проблемы:\n\n| Симптом | Частая причина | Что делать |\n|---------|----------------|------------|\n| 401 / auth | нет/неверный ключ | проверить `.env`, пересоздать ключ |\n| 429 | rate limit / quota | подождать, уменьшить частоту, другой tier |\n| 400 | кривой запрос | model name, messages, JSON |\n| timeout / network | сеть | retry, проверить интернет |\n| пустой/битый JSON | модель не слушала формат | жёстче промпт, JSON mode, retry |\n| огромный счёт | длинный контекст | резать историю, max_tokens |\n\nХороший учебный стиль: понятное сообщение человеку + лог для себя.  \nПлохой: молча упасть с traceback посреди демо.\n\n## Задания\n\n- [ ] Намеренно сломай ключ в `.env` и запусти `chat.py`. Какая ошибка?\n- [ ] Верни ключ. Укажи несуществующую модель — что вернёт API?\n- [ ] В `scripts/chat.py` (или `common.py`) добавь понятный `try/except` с сообщением на русском\n- [ ] В journal: топ-3 ошибки, которые ты уже поймал\n\n## Проверка себя\n\n1. Чем 401 отличается от 429?\n2. Почему retry имеет смысл не для всех ошибок?\n\n## Ссылки\n\n- Must: этот файл + практика поломок\n- Optional: error codes в docs провайдера\n- Later: tenacity/backoff, очередь запросов (Level 5)\n"
+        },
+        {
+          "route": "level-1/glossary",
+          "path": "level-1/glossary.md",
+          "title": "Словарь Level 1",
+          "kind": "md",
+          "markdown": "# Словарь Level 1\n\n| Термин | Простыми словами |\n|--------|------------------|\n| **API key** | Секретный ключ доступа к модели |\n| **SDK** | Готовая библиотека для вызова API |\n| **Chat Completions** | API «список messages → ответ» |\n| **model** | Конкретная модель (цена/качество) |\n| **temperature** | Насколько ответ «случайный/креативный» |\n| **max_tokens** | Лимит длины ответа |\n| **usage** | Статистика токенов запроса |\n| **structured output** | Ответ в машинно-читаемом виде (JSON) |\n| **`.env`** | Локальный файл с секретами |\n| **rate limit** | Ограничение частоты запросов |\n| **base URL** | Адрес API (важно для совместимых провайдеров) |\n\nДопиши свои слова сюда же.\n"
+        },
+        {
+          "route": "level-1/links",
+          "path": "level-1/links.md",
+          "title": "Ссылки Level 1",
+          "kind": "md",
+          "markdown": "# Ссылки Level 1\n\nПравило то же: сначала файлы уровня, потом ссылки.\n\n## Must\n\n- Docs «API key» + «chat completions quickstart» твоего провайдера\n- Pricing page выбранной модели\n\n## Optional\n\n- [OpenAI Python SDK](https://github.com/openai/openai-python)\n- [python-dotenv](https://pypi.org/project/python-dotenv/)\n- Tokenizer / token counting tool провайдера\n\n## Later\n\n- Chip Huyen — куски про prompting / evaluation (выборочно)\n- Streaming responses\n- Structured Outputs / JSON Schema\n\n## Deep (не сейчас)\n\n- ai-engineering-from-scratch целиком\n- RAG_Techniques / agents-towards-production\n"
+        },
+        {
+          "route": "level-1/journal",
+          "path": "level-1/notes/journal.md",
+          "title": "Journal — Level 1",
+          "kind": "notes",
+          "markdown": "# Journal — Level 1\n\n## Setup\n\nПровайдер:\n\nМодель:\n\n-\n\n## Первый вызов\n\nУдачный system prompt:\n\nФрагмент ответа:\n\n-\n\n## Parameters\n\nКогда низкая temperature:\n\nКогда max_tokens важен:\n\n-\n\n## JSON\n\nГде в Study OS нужен structured output:\n\n1.\n2.\n\n-\n\n## Диалог\n\nКак ограничу историю:\n\n-\n\n## Usage / cost\n\nЛимит на обучение:\n\nПримерная цена одного запроса:\n\n-\n\n## Ошибки\n\n1.\n2.\n3.\n\n-\n\n## Финиш Level 1\n\n- [ ] Вызываю модель из Python\n- [ ] Умею менять messages/params\n- [ ] Парсю JSON-ответ\n- [ ] Веду короткий диалог в коде\n- [ ] Логирую usage\n- [ ] Понимаю базовые ошибки API\n\nДата завершения:\n"
+        },
+        {
+          "route": "level-1/chat",
+          "path": "level-1/scripts/chat.py",
+          "title": "Скрипт chat.py",
+          "kind": "code",
+          "language": "python",
+          "markdown": "\"\"\"\nLevel 1: простой chat completion.\n\nЗапуск:\n  cd level-1\n  source .venv/bin/activate\n  python scripts/chat.py\n  python scripts/chat.py \"Что такое temperature?\"\n\"\"\"\n\nfrom __future__ import annotations\n\nimport sys\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).resolve().parent))\n\nfrom common import get_model, make_client\n\n\ndef main() -> None:\n    question = \" \".join(sys.argv[1:]).strip() or \"Объясни, что такое LLM, простыми словами.\"\n\n    client = make_client()\n    model = get_model()\n\n    try:\n        response = client.chat.completions.create(\n            model=model,\n            temperature=0.2,\n            max_tokens=300,\n            messages=[\n                {\n                    \"role\": \"system\",\n                    \"content\": \"Ты спокойный преподаватель AI Engineering. Отвечай коротко и ясно.\",\n                },\n                {\"role\": \"user\", \"content\": question},\n            ],\n        )\n    except Exception as exc:  # noqa: BLE001 - учебный скрипт\n        print(f\"Ошибка API: {type(exc).__name__}: {exc}\")\n        sys.exit(1)\n\n    text = response.choices[0].message.content\n    print(\"=== Ответ ===\")\n    print(text)\n\n    usage = getattr(response, \"usage\", None)\n    if usage is not None:\n        print(\"\\n=== Usage ===\")\n        print(f\"prompt_tokens: {usage.prompt_tokens}\")\n        print(f\"completion_tokens: {usage.completion_tokens}\")\n        print(f\"total_tokens: {usage.total_tokens}\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+        },
+        {
+          "route": "level-1/common",
+          "path": "level-1/scripts/common.py",
+          "title": "Скрипт common.py",
+          "kind": "code",
+          "language": "python",
+          "markdown": "\"\"\"Общие хелперы Level 1: .env, клиент, модель.\"\"\"\n\nfrom __future__ import annotations\n\nimport os\nimport sys\nfrom pathlib import Path\n\nfrom dotenv import load_dotenv\n\n\nLEVEL_DIR = Path(__file__).resolve().parents[1]\n\n\ndef load_env() -> None:\n    # level-1/.env имеет приоритет\n    load_dotenv(LEVEL_DIR / \".env\")\n    load_dotenv()  # на всякий случай корневой .env\n\n\ndef require_api_key() -> str:\n    load_env()\n    api_key = os.getenv(\"OPENAI_API_KEY\")\n    if not api_key or api_key.startswith(\"your-key\"):\n        print(\n            \"Нет валидного OPENAI_API_KEY.\\n\"\n            \"1) cp level-1/.env.example level-1/.env\\n\"\n            \"2) вставь ключ в level-1/.env\\n\"\n            \"3) не коммить .env\"\n        )\n        sys.exit(1)\n    return api_key\n\n\ndef get_model() -> str:\n    load_env()\n    return os.getenv(\"OPENAI_MODEL\", \"gpt-4o-mini\")\n\n\ndef make_client():\n    try:\n        from openai import OpenAI\n    except ImportError:\n        print(\"Пакет openai не установлен. Сделай:\\n  pip install -r level-1/requirements.txt\")\n        sys.exit(1)\n\n    api_key = require_api_key()\n    base_url = os.getenv(\"OPENAI_BASE_URL\")\n    if base_url:\n        return OpenAI(api_key=api_key, base_url=base_url)\n    return OpenAI(api_key=api_key)\n"
+        },
+        {
+          "route": "level-1/conversation",
+          "path": "level-1/scripts/conversation.py",
+          "title": "Скрипт conversation.py",
+          "kind": "code",
+          "language": "python",
+          "markdown": "\"\"\"\nLevel 1: многоходовый диалог. История живёт только в этом запуске.\n\nЗапуск:\n  python scripts/conversation.py\n\nВыход: пустая строка или /exit\n\"\"\"\n\nfrom __future__ import annotations\n\nimport sys\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).resolve().parent))\n\nfrom common import get_model, make_client\n\n\ndef main() -> None:\n    client = make_client()\n    model = get_model()\n\n    messages: list[dict[str, str]] = [\n        {\n            \"role\": \"system\",\n            \"content\": \"Ты учебный ассистент. Отвечай кратко. Если не знаешь — скажи прямо.\",\n        }\n    ]\n\n    print(\"Диалог начат. Пустая строка или /exit — выход.\\n\")\n\n    while True:\n        try:\n            user_text = input(\"you> \").strip()\n        except (EOFError, KeyboardInterrupt):\n            print(\"\\nПока!\")\n            break\n\n        if not user_text or user_text == \"/exit\":\n            print(\"Пока!\")\n            break\n\n        messages.append({\"role\": \"user\", \"content\": user_text})\n\n        response = client.chat.completions.create(\n            model=model,\n            temperature=0.3,\n            max_tokens=250,\n            messages=messages,\n        )\n        reply = response.choices[0].message.content or \"\"\n        messages.append({\"role\": \"assistant\", \"content\": reply})\n\n        print(f\"bot> {reply}\\n\")\n\n        usage = getattr(response, \"usage\", None)\n        if usage is not None:\n            print(\n                f\"[tokens prompt={usage.prompt_tokens} \"\n                f\"completion={usage.completion_tokens} \"\n                f\"total={usage.total_tokens} | messages={len(messages)}]\\n\"\n            )\n\n\nif __name__ == \"__main__\":\n    main()\n"
+        },
+        {
+          "route": "level-1/json_mode",
+          "path": "level-1/scripts/json_mode.py",
+          "title": "Скрипт json_mode.py",
+          "kind": "code",
+          "language": "python",
+          "markdown": "\"\"\"\nLevel 1: просим JSON и парсим его в Python.\n\nЗапуск:\n  python scripts/json_mode.py\n  python scripts/json_mode.py \"чем RAG отличается от fine-tune\"\n\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nimport sys\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).resolve().parent))\n\nfrom common import get_model, make_client\n\n\nSCHEMA_HINT = \"\"\"\nВерни ТОЛЬКО валидный JSON без markdown и без пояснений вне JSON.\nСхема:\n{\n  \"answer\": string,\n  \"confidence\": number,   // 0..1\n  \"topics\": string[]\n}\n\"\"\".strip()\n\n\ndef main() -> None:\n    question = \" \".join(sys.argv[1:]).strip() or \"Что такое prompt?\"\n\n    client = make_client()\n    model = get_model()\n\n    response = client.chat.completions.create(\n        model=model,\n        temperature=0,\n        messages=[\n            {\"role\": \"system\", \"content\": SCHEMA_HINT},\n            {\"role\": \"user\", \"content\": question},\n        ],\n    )\n\n    raw = response.choices[0].message.content or \"\"\n    print(\"=== Raw ===\")\n    print(raw)\n\n    try:\n        data = json.loads(raw)\n    except json.JSONDecodeError as exc:\n        print(\"\\nНе удалось распарсить JSON:\")\n        print(exc)\n        print(\"Усиль промпт или включи JSON mode у провайдера.\")\n        sys.exit(1)\n\n    print(\"\\n=== Parsed ===\")\n    print(f\"answer: {data.get('answer')}\")\n    print(f\"confidence: {data.get('confidence')}\")\n    print(f\"topics: {data.get('topics')}\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+        },
+        {
+          "route": "level-1/usage_log",
+          "path": "level-1/scripts/usage_log.py",
+          "title": "Скрипт usage_log.py",
+          "kind": "code",
+          "language": "python",
+          "markdown": "\"\"\"\nLevel 1: каждый запрос пишем в notes/usage.csv\n\nЗапуск:\n  python scripts/usage_log.py\n  python scripts/usage_log.py \"длинный вопрос ...\"\n\"\"\"\n\nfrom __future__ import annotations\n\nimport csv\nimport sys\nfrom datetime import datetime, timezone\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).resolve().parent))\n\nfrom common import LEVEL_DIR, get_model, make_client\n\nUSAGE_PATH = LEVEL_DIR / \"notes\" / \"usage.csv\"\nFIELDNAMES = [\n    \"ts_utc\",\n    \"model\",\n    \"prompt_tokens\",\n    \"completion_tokens\",\n    \"total_tokens\",\n    \"question\",\n]\n\n\ndef append_usage(row: dict[str, object]) -> None:\n    USAGE_PATH.parent.mkdir(parents=True, exist_ok=True)\n    new_file = not USAGE_PATH.exists()\n    with USAGE_PATH.open(\"a\", newline=\"\", encoding=\"utf-8\") as f:\n        writer = csv.DictWriter(f, fieldnames=FIELDNAMES)\n        if new_file:\n            writer.writeheader()\n        writer.writerow(row)\n\n\ndef main() -> None:\n    question = \" \".join(sys.argv[1:]).strip() or \"Коротко: что такое token в LLM?\"\n    client = make_client()\n    model = get_model()\n\n    response = client.chat.completions.create(\n        model=model,\n        temperature=0,\n        max_tokens=200,\n        messages=[\n            {\"role\": \"system\", \"content\": \"Отвечай максимально кратко.\"},\n            {\"role\": \"user\", \"content\": question},\n        ],\n    )\n\n    text = response.choices[0].message.content or \"\"\n    usage = response.usage\n\n    print(\"=== Ответ ===\")\n    print(text)\n\n    row = {\n        \"ts_utc\": datetime.now(timezone.utc).isoformat(),\n        \"model\": model,\n        \"prompt_tokens\": getattr(usage, \"prompt_tokens\", \"\"),\n        \"completion_tokens\": getattr(usage, \"completion_tokens\", \"\"),\n        \"total_tokens\": getattr(usage, \"total_tokens\", \"\"),\n        \"question\": question[:120],\n    }\n    append_usage(row)\n\n    print(\"\\n=== Usage ===\")\n    print(row)\n    print(f\"\\nЗаписано в {USAGE_PATH}\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+        }
+      ]
+    }
+  ],
+  "upcoming": [
+    {
+      "title": "Level 2",
+      "blurb": "Свой текст в промпте: primitive RAG."
+    },
+    {
+      "title": "Level 3",
+      "blurb": "Нормальный RAG и проверка качества."
+    },
+    {
+      "title": "Level 4",
+      "blurb": "Агент с инструментами."
+    },
+    {
+      "title": "Level 5",
+      "blurb": "Логи, стоимость и деплой."
+    }
+  ]
+}

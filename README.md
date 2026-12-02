@@ -17,6 +17,8 @@
 
 **Сейчас:** открывай [level-1/README.md](level-1/README.md).
 
+Читать уроки в браузере: папка [web/](web/) (`python3 tools/build_site.py`, затем открыть `web/index.html`).
+
 ## Как учиться
 
 1. Открой текущий уровень.
